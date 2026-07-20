@@ -234,6 +234,11 @@ def main(args):
                 "pose_pitch": float(poses[1]),
                 "pose_roll": float(poses[2]),
                 "key_points": key_pts_img,
+                # Keep the compact key_points payload for compatibility, but
+                # preserve the detector output so downstream feature curves do
+                # not have to reconstruct a face from four synthetic anchors.
+                "landmarks_98_abs": abs_landmarks.tolist(),
+                "landmark_schema": "wflw_98",
             }
             face_results.append(face_result)
 
